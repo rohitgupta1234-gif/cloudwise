@@ -170,8 +170,8 @@ CloudWise is preconfigured with [vercel.json](./vercel.json) (`framework: vite`,
 - **Educational simulation only**: ABES Cloud rates are fictional and do not reflect live AWS, Azure, or Google Cloud billing.
 - **Client-side persistence**: Saved reports and quiz best scores are stored in browser `localStorage` and do not sync across devices or browsers.
 - **Simplified auto-scaling model**: CPU utilization is computed deterministically from relative hourly demand rather than live container/VM telemetry.
-- **Single-bundle warning**: The Vite production bundle (`dist/assets/*.js`) is ~919 kB minified; code splitting is planned as a future improvement.
-- **Dependency audit advisory**: `npm install` reports 3 advisories (1 moderate, 2 critical) in transitive dev/chart dependencies (`recharts@2.x` deprecation notice). Do **not** run `npm audit fix --force` blindly without checking compatibility.
+- **Bundle optimization**: Vendor libraries (`recharts`, `framer-motion`, `lucide-react`) are split into separate chunks via Vite `manualChunks` for faster caching.
+- **Dependency audit advisory**: `npm audit --omit=dev` reports **0 production vulnerabilities**. `npm audit` reports 3 dev-only advisories (1 moderate in `@vitest/mocker`, 2 critical in `tinypool` via `vitest@3.x`) whose fix requires a breaking upgrade to `vitest@5.x`. `recharts@2.x` also displays a deprecation notice. Do **not** run `npm audit fix --force` blindly without checking compatibility.
 
 ## Future Improvements
 
