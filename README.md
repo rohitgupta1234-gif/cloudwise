@@ -6,6 +6,9 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4.svg)](https://tailwindcss.com/)
 [![Tests](https://img.shields.io/badge/Vitest-12%20passing-10b981.svg)](https://vitest.dev/)
 
+- **Live Demo (Vercel):** https://cloudwise-deployment.vercel.app
+- **GitHub Repository:** https://github.com/rohitgupta1234-gif/cloudwise
+
 An interactive, beginner-friendly web application for students and aspiring cloud engineers to compare **IaaS, PaaS, and SaaS**, select the right **deployment model** (Public, Private, Hybrid, Community), estimate monthly cloud costs with a fictional **ABES Cloud** rate card, and simulate **24-hour auto-scaling** directly in the browser.
 
 > **Educational Simulation Notice:** CloudWise is an educational project built for learning and academic demonstration. **ABES Cloud** and all of its pricing are fictional. Cost estimates and auto-scaling metrics are deterministic simulations—they do **not** provision real cloud resources, require AWS/Azure/GCP credentials, or reflect actual cloud-provider billing.
@@ -15,6 +18,14 @@ An interactive, beginner-friendly web application for students and aspiring clou
 ## Problem Statement
 
 Students and beginners learning cloud computing often struggle to connect theoretical concepts—like IaaS vs. PaaS vs. SaaS, Public vs. Private vs. Hybrid Cloud, OpEx vs. CapEx, and elastic scaling—to practical architectural and cost decisions. CloudWise turns those concepts into an interactive, visual decision-support tool.
+
+## Project Objectives
+
+- Help beginners distinguish **cloud service models** (IaaS, PaaS, SaaS) from **deployment models** (Public, Private, Hybrid, Community).
+- Provide transparent, deterministic cost modeling using a simplified fictional **ABES Cloud** rate card (INR ₹).
+- Demonstrate how auto-scaling thresholds, min/max limits, and cooldown periods affect capacity and cost over 24 hours.
+- Reinforce core exam and viva topics through analogies, shared responsibility visuals, flashcards, and a scored quiz.
+- Keep the entire application runnable in the browser with no backend, no paid APIs, and no cloud credentials required.
 
 ## Features
 
@@ -153,6 +164,14 @@ CloudWise is preconfigured with [vercel.json](./vercel.json) (`framework: vite`,
 1. Import `rohitgupta1234-gif/cloudwise` in [Vercel](https://vercel.com/).
 2. No environment variables or API keys are required.
 3. Click **Deploy**. Future pushes to `main` trigger automatic production deployments.
+
+## Known Limitations
+
+- **Educational simulation only**: ABES Cloud rates are fictional and do not reflect live AWS, Azure, or Google Cloud billing.
+- **Client-side persistence**: Saved reports and quiz best scores are stored in browser `localStorage` and do not sync across devices or browsers.
+- **Simplified auto-scaling model**: CPU utilization is computed deterministically from relative hourly demand rather than live container/VM telemetry.
+- **Single-bundle warning**: The Vite production bundle (`dist/assets/*.js`) is ~919 kB minified; code splitting is planned as a future improvement.
+- **Dependency audit advisory**: `npm install` reports 3 advisories (1 moderate, 2 critical) in transitive dev/chart dependencies (`recharts@2.x` deprecation notice). Do **not** run `npm audit fix --force` blindly without checking compatibility.
 
 ## Future Improvements
 
